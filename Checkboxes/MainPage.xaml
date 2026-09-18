@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Checkboxes.MainPage">
+
+    <Grid Padding="20" RowSpacing="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Linha 1: título -->
+        <Label Grid.Row="0"
+               Text="Minhas Tarefas"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- Linha 2: campo de texto + botão para adicionar -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="10">
+            <Entry x:Name="entryTarefa"
+                   Placeholder="Digite uma nova tarefa"
+                   WidthRequest="230"/>
+            <Button x:Name="btnAdicionar"
+                    Text="Adicionar"
+                    Clicked="btnAdicionar_Clicked"/>
+        </HorizontalStackLayout>
+
+        <!-- Linha 3: área onde as tarefas são listadas -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout x:Name="stackTarefas" Spacing="10"/>
+        </ScrollView>
+
+        <!-- Rodapé: contador de tarefas concluídas -->
+        <Label Grid.Row="3"
+               x:Name="lblContador"
+               Text="0 de 0 tarefas concluídas"
+               HorizontalOptions="Center"
+               FontAttributes="Italic"/>
+    </Grid>
+</ContentPage>
